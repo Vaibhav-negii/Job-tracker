@@ -17,7 +17,7 @@ const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 
 
-export default function Listpages(){
+export default function Listpage(){
   const [applications,setApplications] = useState<Application[]>([]);
   const [company,setCompany] = useState<string>("");
   const [jobLink,setJobLink] = useState<string>("");
