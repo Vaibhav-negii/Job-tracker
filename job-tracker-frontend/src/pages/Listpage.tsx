@@ -106,7 +106,7 @@ return(
     </div>
     <form onSubmit={submitForm}>
       <input placeholder="Enter Company name" value={company} onChange={(e)=>setCompany(e.target.value)}/>
-      <input placeholder="Enter job"value={jobLink} onChange={(e)=>setJobLink(e.target.value)}/>
+      <input placeholder="Enter job link "value={jobLink} onChange={(e)=>setJobLink(e.target.value)}/>
       <input placeholder= "Enter location"value={location} onChange={(e)=>setLocation(e.target.value)}/>
       <input placeholder= "Enter role" value={role} onChange={(e)=>setRole(e.target.value)}/>
       <input placeholder="source" value={source} onChange={(e)=>setSource(e.target.value)}/>
