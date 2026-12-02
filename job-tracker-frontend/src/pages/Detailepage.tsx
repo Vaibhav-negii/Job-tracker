@@ -4,6 +4,9 @@ type Application={
     company : string;
     role : string;
     status : string;
+    jobLink : string;
+    location : string;
+    source : string;
     id : number;
     notes : string | null;
 
@@ -119,7 +122,7 @@ async function deletBtn(){
             <p>loading</p>
         } 
         {error && <h1>{error}</h1>}
-        {application && !error && <> <h1>{application.company} - {application.status} -{application.role}</h1><button onClick={deletBtn}>Delete</button></>}
+        {application && !error && <> <h1>{application.company} - {application.jobLink} - {application.location} - {application.status} -{application.role} - {application.source} </h1><button onClick={deletBtn}>Delete</button></>}
         <select value ={status} onChange={(e)=>setStatus(e.target.value)}>       
         <option value = "wishlist">Wishlist</option>
         <option value= "applied">Applied</option>

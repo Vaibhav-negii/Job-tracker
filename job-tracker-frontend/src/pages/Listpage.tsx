@@ -131,9 +131,15 @@ return(
       {NewApplication.map((application) =>(
         <li key={application.id}><Link to = {`/application/${application.id}`}>{application.company}</Link>
         {"-"}
+        {application.jobLink}
+        {"-"}
+        {application.location}
+        {"-"}
         {application.status}
         {"-"}
         {application.role}
+        {"-"}
+        {application.location}
         </li>
 
       ))}
