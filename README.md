@@ -1,4 +1,4 @@
-🔗 **Live App:** https://job-tracker-fqqzp22cr-vaibhavnegii240-3749s-projects.vercel.app
+🔗 **Live App:** https://job-tracker-wine-two-85.vercel.app
 🔗 **API:** https://job-tracker-k1tp.onrender.com/api/application
 
 # Job Application Tracker
