@@ -122,8 +122,14 @@ async function deletBtn(){
             <p>loading</p>
         } 
         {error && <h1>{error}</h1>}
-        {application && !error && <> <h1>{application.company} - {application.jobLink} - {application.location} - {application.status} -{application.role} - {application.source} </h1><button onClick={deletBtn}>Delete</button></>}
-        <select value ={status} onChange={(e)=>setStatus(e.target.value)}>       
+        {application && !error && (<> <h1>{application.company}  - {application.role} </h1> <p>{application.location} - {application.status}  - {application.source} </p> 
+         {application.jobLink && (
+            <>
+            
+            {"-"}
+            <a href={application.jobLink} target="_blank" rel="noopener noreferrer">(Viewjob)</a>
+            </> )}
+               <select value ={status} onChange={(e)=>setStatus(e.target.value)}>       
         <option value = "wishlist">Wishlist</option>
         <option value= "applied">Applied</option>
         <option value="oa">OA</option>
@@ -138,17 +144,9 @@ async function deletBtn(){
    <textarea value={notes} placeholder="write a note" onChange={(e)=>setNotes(e.target.value)}/>
     <button onClick={updatedApp}>Save</button>
     {message && <p>{message}</p>}
-    
-    
-
-
-
-
-
-          
-
-
-        </>
+      <button onClick={deletBtn}>Delete</button>
+    </>
+    )}
+    </>
     )
-
 }

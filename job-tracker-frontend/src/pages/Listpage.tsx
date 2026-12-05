@@ -13,6 +13,27 @@ type Application = {
   createdAt : string;
 
 }
+type ApplicationRowProps ={
+  application : Application;
+}
+function ApplicationRow({application}:ApplicationRowProps){
+  return(
+    <li><Link to={`/application/${application.id}`}>{application.company}</Link> 
+    {" - "} {application.location}
+     {" - "} {application.status} {" - "}
+      {application.role} 
+      {" - "} {application.source}
+       
+       {application.jobLink && (
+        <>
+        {" - "}
+        
+      <a href={application.jobLink} target="_blank" rel="noopener noreferrer">(View job)</a>
+      </>
+    )}
+    </li>
+  )
+}
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 
@@ -25,18 +46,29 @@ export default function Listpage(){
   const [role,setRole] = useState<string>("");
   const [source,setSource] = useState<string>("");
   const [filterStatus,setFilterStatus] = useState<string>("all");
+  const [error,setError] = useState("");
+
   
 
 
   async function loadApplications(){
-    
+    try{
     const response = await fetch(`${API_URL}/api/application`);
     if(!response.ok){
+      setError("Failed to load application from server");
+
       return;
     }
     const data = await response.json();
     setApplications(data);
+    
+  }catch(err){
+    console.log("Error loading ",err);
+    setError("Network failure . Please check your internet connection")
+    
+
   }
+}
 
     useEffect(()=>{
   loadApplications();
@@ -69,7 +101,7 @@ setJobLink("");
 setLocation("");
 setRole("");
 setSource("");
-loadApplications();
+ await loadApplications();
   }catch{
     alert("network failure");
   }
@@ -106,8 +138,8 @@ return(
     </div>
     <form onSubmit={submitForm}>
       <input placeholder="Enter Company name" value={company} onChange={(e)=>setCompany(e.target.value)}/>
-      <input placeholder="Enter job link "value={jobLink} onChange={(e)=>setJobLink(e.target.value)}/>
-      <input placeholder= "Enter location"value={location} onChange={(e)=>setLocation(e.target.value)}/>
+      <input placeholder="Enter job link " value={jobLink} onChange={(e)=>setJobLink(e.target.value)}/>
+      <input placeholder= "Enter location" value={location} onChange={(e)=>setLocation(e.target.value)}/>
       <input placeholder= "Enter role" value={role} onChange={(e)=>setRole(e.target.value)}/>
       <input placeholder="source" value={source} onChange={(e)=>setSource(e.target.value)}/>
       <button type="submit">Add Application</button>
@@ -127,24 +159,10 @@ return(
       </select>
    
       <ul>
-        
-      {NewApplication.map((application) =>(
-        <li key={application.id}><Link to = {`/application/${application.id}`}>{application.company}</Link>
-        {"-"}
-        {application.jobLink}
-        {"-"}
-        {application.location}
-        {"-"}
-        {application.status}
-        {"-"}
-        {application.role}
-        {"-"}
-        {application.source}
-        </li>
+        {NewApplication.map((application) =>(
+          <ApplicationRow key={application.id} application={application}/>
 
-      ))}
-      
-        
+        ))}
     
     </ul>
     
