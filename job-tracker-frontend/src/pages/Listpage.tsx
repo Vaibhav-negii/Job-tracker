@@ -159,6 +159,7 @@ return(
       </select>
    
       <ul>
+        {error && <p>{error}</p>}
         {NewApplication.map((application) =>(
           <ApplicationRow key={application.id} application={application}/>
 
